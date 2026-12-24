@@ -25,6 +25,7 @@ describe("MediaLimit.parseMediaCountLimit", () => {
       ["The request failed because the number of the input image (54) exceeds the limit (50).", ["image"], 50],
       ["This turn adds 111 images; this model takes at most 4 new images per turn.", ["image"], 4],
       ["At most 8 images per request (MAX_IMAGES).", ["image"], 8],
+      ["Send at most four images per free request: 'messages[93].content[3].image_url'.", ["image"], 4],
       ["Too many PDFs in request: 6 > 3", ["pdf"], 3],
       ["[too_many_videos] A request may include one video, earlier messages included.", ["video"], 1],
       ["Too much media: 0 document pages + 102 images > 100", ["pdf", "image"], 100],

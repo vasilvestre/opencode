@@ -77,6 +77,7 @@ Initial `0.1.0` release of `opencode-ai`, the async Rust port of `@opencode/ai` 
 
 ### Fixed
 
+- **Error classification:** count spelled-out media caps such as "at most four images per free request" as a media limit (matching `@opencode/ai`).
 - **Array-wrapped Google error bodies:** unwrapped one-element array error envelopes (`[{"error": {...}}]`) returned by Google/Vertex endpoints such as `:streamRawPredict` so `AiError` preserves the provider's `message` and `code`.
 - **OpenAI:** skipped default GPT-5 reasoning options when the bundled catalog marks reasoning unsupported (such as `gpt-5-search-api`), and validated `image_generation_call` items before base64 decoding.
 - **Anthropic and Amazon Bedrock:** emitted prompt-cache markers on tool-call parts in Anthropic Messages and on media and tool-call parts in Amazon Bedrock Converse, dropped blank text blocks in Bedrock Converse requests, and attached the bundled models.dev catalog to `Anthropic::from_env()`.

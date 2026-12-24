@@ -119,7 +119,7 @@ static MEDIA_LIMIT_PATTERNS: LazyLock<Vec<(Regex, MediaFollowExclusion)>> = Lazy
             MediaFollowExclusion::NonCountUnits,
         ),
         (
-            r"(?i)\bat most \d+ (?:new )?((?:image|pdf|video|audio)(?:s|\(s\))?)\b",
+            r"(?i)\bat most (?:\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:new )?((?:image|pdf|video|audio)(?:s|\(s\))?)\b",
             MediaFollowExclusion::NonCountOrSizeUnits,
         ),
         (
@@ -899,6 +899,13 @@ mod tests {
             BTreeMap::new(),
         );
         assert!(matches!(count_err.reason(), AiErrorReason::MediaLimit));
+
+        let word_err = classify(
+            Some(400),
+            r#"{"error":{"code":"invalid_value","message":"Send at most four images per free request: 'messages[93].content[3].image_url'."}}"#,
+            BTreeMap::new(),
+        );
+        assert!(matches!(word_err.reason(), AiErrorReason::MediaLimit));
 
         let size_err = classify(
             Some(400),

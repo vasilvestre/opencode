@@ -130,6 +130,7 @@ describe("provider error classification", () => {
       "Upstream request failed: [invalid_request_error] request contains 52 images, exceeding the maximum of 50 allowed per request",
       "Total number of images exceeds the maximum allowed of 20.",
       "At most 8 image(s) may be provided in one prompt.",
+      "Send at most four images per free request: 'messages[93].content[3].image_url'.",
       "Upstream request failed: [invalid_parameter] Image count exceeds limit: 101 (max: 100)",
       "Exceeded maximum number of images (50) allowed in the request.",
       "Upstream request failed: [invalid_request_error] .messages[24]: Too many images: max 600 images per request, got 601",

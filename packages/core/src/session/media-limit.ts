@@ -48,12 +48,25 @@ const KIND_PATTERNS: ReadonlyArray<readonly [MediaKind, RegExp]> = [
   ["image", /\bimages?\b|\btoo_many_images\b/i],
 ]
 
+const COUNT_WORDS: Readonly<Record<string, number>> = {
+  one: 1,
+  two: 2,
+  three: 3,
+  four: 4,
+  five: 5,
+  six: 6,
+  seven: 7,
+  eight: 8,
+  nine: 9,
+  ten: 10,
+}
+
 const MAX_COUNT_PATTERNS: ReadonlyArray<RegExp> = [
   /\bmax(?:imum)?(?:\s+allowed)?(?:\s+(?:number\s+of\s+)?(?:images?|pdfs?|documents?|videos?|audios?))?(?:\s+for\s+model\s+\S+)?(?:\s+(?:of|is))?(?:\s*:\s*|\s*\(\s*|\s+)(\d+)\b/i,
-  /\bat most (\d+) (?:new )?(?:image|pdf|document|video|audio)(?:s|\(s\))?\b/i,
+  /\bat most (\d+|one|two|three|four|five|six|seven|eight|nine|ten) (?:new )?(?:image|pdf|document|video|audio)(?:s|\(s\))?\b/i,
   /\b(?:\d+|images?|pdfs?|documents?|pages?|videos?|audios?)\s*>\s*(\d+)\b/i,
   /\blimit\s*(?:of\s+|\(\s*)(\d+)\b/i,
-  /\bmay include (one|\d+) (?:images?|pdfs?|documents?|videos?|audios?)\b/i,
+  /\bmay include (one|two|three|four|five|six|seven|eight|nine|ten|\d+) (?:images?|pdfs?|documents?|videos?|audios?)\b/i,
 ]
 
 const SCOPED_CAP_PATTERN = /\bper (?:turn|message)\b/i
@@ -65,7 +78,7 @@ export const parseMediaCountLimit = (
   const matched = KIND_PATTERNS.filter(([, pattern]) => pattern.test(message)).map(([kind]) => kind)
   const kinds = matched.length > 0 ? matched : KINDS
   const raw = MAX_COUNT_PATTERNS.map((pattern) => pattern.exec(message)?.[1]).find((value) => value !== undefined)
-  return { kinds, max: raw === undefined ? undefined : raw.toLowerCase() === "one" ? 1 : Number.parseInt(raw, 10) }
+  return { kinds, max: raw === undefined ? undefined : (COUNT_WORDS[raw.toLowerCase()] ?? Number.parseInt(raw, 10)) }
 }
 
 // Leaves ~25% headroom below a learned count cap so following turns keep the provider's prompt cache warm.
